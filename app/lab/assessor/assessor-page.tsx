@@ -107,6 +107,8 @@ export default function AssessorPage({ initialTheme }: { initialTheme: AssessorT
         setSyncMessage((data.added ? "New games added: " + data.added : "No new games found") +
           (data.backfillDone === false ? ". Catching up; remaining games will be checked on the next sync." : ""));
         setReloadVersion(value => value + 1);
+      } else if (data.status === "paused") {
+        setSyncMessage("New game intake stopped. Reviewing games published before November 27, 2026.");
       } else setSyncMessage("Catalog checked within the last 5 minutes");
     } catch (cause) {
       setSyncError(cause instanceof Error ? cause.message : "Could not check for new games");
