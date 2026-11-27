@@ -47,7 +47,7 @@ async function db(table: string, query = "", init: RequestInit = {}): Promise<Re
 }
 
 export async function listGames(status: AssessorListStatus, search: string, page: number) {
-  const params = new URLSearchParams({ select: "*", status: (status === "favourites" || status === "ai-slope") ? "neq.pending" : `eq.${status}`, order: status === "pending" ? "published_at.desc" : "reviewed_at.desc", limit: "30", offset: String((page - 1) * 30) });
+  const params = new URLSearchParams({ select: "*", status: (status === "favourites" || status === "ai-slope") ? "neq.pending" : `eq.${status}`, order: status === "pending" ? "published_at.asc,id.asc" : "reviewed_at.desc", limit: "30", offset: String((page - 1) * 30) });
   if (status === "favourites") params.set("is_favourite", "eq.true");
   if (status === "ai-slope") params.set("is_ai_slop", "eq.true");
   if (search) params.set("title", `ilike.*${search.replace(/[*,()]/g, "").slice(0, 100)}*`);
